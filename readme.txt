@@ -4,7 +4,7 @@ Tags: ai receptionist, ai chatbot, whatsapp, appointment booking, live chat
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,8 +67,8 @@ Emma is made in Switzerland by Stimhaus, a Swiss company. Your customers' conver
 == Installation ==
 
 1. Install and activate the plugin.
-2. Get your Emma code: go to [stimhaus.ai](https://stimhaus.ai/en/bulle) and activate Emma on WhatsApp (about 2 minutes). She asks a few short questions (business name, city, e-mail, website), shows you what she will tell your visitors, and sends you your code.
-3. In WordPress, open **Settings → Emma by Stimhaus**, paste the code and click **Save**. Emma appears on your website.
+2. Open **Settings → Emma by Stimhaus** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send (about 2 minutes). Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
+3. Once you have confirmed with Emma, come back to **Settings → Emma by Stimhaus** and click **Check**. Emma appears on your website. You can also paste the code Emma sends you on WhatsApp and click **Save**.
 
 Want Pro or Full right away? You can activate them directly, without starting on Light: [stimhaus.ai](https://stimhaus.ai/en/bulle#prix).
 
@@ -88,7 +88,11 @@ Yes, on the Full plan (99 USD/month, first month free). Emma answers the calls t
 
 = Do I need a Stimhaus account? =
 
-Yes. You activate Emma on WhatsApp from stimhaus.ai, in about 2 minutes, and she sends you the code to paste in this plugin.
+Yes. You activate Emma on WhatsApp, in about 2 minutes, from the plugin settings (one click) or from stimhaus.ai. She then sends you your code, which the plugin fetches for you when you click **Check**, or which you can paste yourself.
+
+= What is the activation link? =
+
+When you click **Activate Emma on WhatsApp** in the plugin settings, the plugin creates a random token (32 letters and digits), keeps it on your site and puts it in the pre-filled WhatsApp message. It contains no personal data, is valid for 7 days and is used once. When you click **Check**, the plugin sends this token to Stimhaus to fetch your Emma code. It is deleted when the plugin is uninstalled.
 
 = How much does it cost? =
 
@@ -140,11 +144,12 @@ In **Settings → Emma by Stimhaus**, tick "Remove Emma from my website" and cli
 
 == External services ==
 
-This plugin connects your website to **Emma by Stimhaus**, an AI assistant service operated by Stimhaus (Switzerland). Nothing is loaded until you paste your Emma code in the plugin settings.
+This plugin connects your website to **Emma by Stimhaus**, an AI assistant service operated by Stimhaus (Switzerland). Nothing is loaded on your public pages until your Emma code is saved in the plugin settings (by the **Check** button or by pasting it).
 
 * **What is loaded**: once your code is saved, every public page of your site loads the Emma chat bubble script from `https://stimhaus.ai/emma.js`, with its fonts and images from `https://stimhaus.ai`.
 * **When a page loads**: the bubble asks the Stimhaus server (`https://stimhaus.ch`) for your Emma settings (your site number only) and records that it was shown on your site (your domain name only; nothing about the visitor).
 * **What is sent, and when**: when a visitor writes to Emma in the bubble, their message, your site number, the visitor's language and a random conversation identifier are sent to the Stimhaus server (`https://stimhaus.ch`) so that Emma can answer. On a product page, the product name and its address are sent too. When a visitor taps "Continue on WhatsApp", the bubble records one click for your site (site number only), and the conversation then continues on WhatsApp (a Meta service).
+* **When you activate Emma from the plugin settings (since 1.1.0)**: clicking **Activate Emma on WhatsApp** only opens WhatsApp with a pre-filled message that contains a random activation token created by the plugin (no personal data). Clicking **Check** sends this token to the Stimhaus server (`https://stimhaus.ch`) to ask whether your activation is complete; if it is, the server returns your Emma site number and business name, which the plugin saves. No request is made when the plugin is installed, activated or updated, nor when you open other admin pages.
 * **Terms of service**: [https://stimhaus.ai/en/cgv](https://stimhaus.ai/en/cgv)
 * **Privacy policy**: [https://stimhaus.ai/en/confidentialite](https://stimhaus.ai/en/confidentialite)
 
@@ -162,3 +167,11 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 10. Your calls in your dashboard: every call transcribed.
 11. Talk to Emma from your browser: tap Answer on the ringing phone.
 12. Configure Emma from every page of your dashboard.
+
+== Changelog ==
+
+= 1.1.0 =
+* Activate Emma in one click: from the plugin settings, open WhatsApp with a message ready to send, confirm with Emma, then click Check and the plugin fetches your Emma code. Pasting the code still works.
+
+= 1.0.0 =
+* First version: adds the Emma chat bubble to your website with your Emma code.

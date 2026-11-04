@@ -1,6 +1,6 @@
 <?php
 /**
- * Emma by Stimhaus — uninstall: removes the saved Emma code.
+ * Emma by Stimhaus — uninstall: removes the saved Emma code and any pending activation token.
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -8,3 +8,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'emma_by_stimhaus' );
+delete_option( 'emma_by_stimhaus_pending' );
