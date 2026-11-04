@@ -4,7 +4,7 @@ Tags: ai receptionist, ai chatbot, whatsapp, appointment booking, live chat
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ AI receptionist for small businesses: answers your website visitors and WhatsApp
 
 **Emma is the AI receptionist for small businesses: salons, barbers, restaurants, practices, shops and more. Swiss made.** She answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
 
-**Talk to Emma right now, before you install anything:** open [stimhaus.ai](https://stimhaus.ai/en/bulle), tap **Answer** on the ringing phone and ask her anything. It is free, from your browser (microphone needed).
+**Talk to Emma right now, before you install anything:** open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing phone and ask her anything. It is free, from your browser (microphone needed).
 
 = Why an AI receptionist? =
 
@@ -58,7 +58,7 @@ Send Emma a WhatsApp message, for example "We are closed on 24 December" or "A h
 * **Pro**: 49 USD/month. Everything in Light, plus your dedicated Emma WhatsApp number, unlimited messages, bookings taken and managed, takeaway orders, calendar sync, confirmations to the customer, marketing campaigns to your customers that you switch on, and the day's summary every morning by e-mail.
 * **Full**: 99 USD/month, first month free. Everything in Pro, plus Emma on the phone, day and night: she takes and manages bookings by phone, passes messages on via WhatsApp, and every call is transcribed.
 
-No commitment. Details: [stimhaus.ai](https://stimhaus.ai/en/bulle#prix). This plugin itself is free: it adds Emma to your website once you paste your Emma code.
+No commitment. Details: [stimhaus.ai](https://stimhaus.ai/en#prix). This plugin itself is free: it adds Emma to your website once you paste your Emma code.
 
 = Swiss made =
 
@@ -70,7 +70,7 @@ Emma is made in Switzerland by Stimhaus, a Swiss company. Your customers' conver
 2. Open **Settings → Emma by Stimhaus** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send (about 2 minutes). Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
 3. Once you have confirmed with Emma, come back to **Settings → Emma by Stimhaus** and click **Check**. Emma appears on your website. You can also paste the code Emma sends you on WhatsApp and click **Save**.
 
-Want Pro or Full right away? You can activate them directly, without starting on Light: [stimhaus.ai](https://stimhaus.ai/en/bulle#prix).
+Want Pro or Full right away? You can activate them directly, without starting on Light: [stimhaus.ai](https://stimhaus.ai/en#prix).
 
 == Frequently Asked Questions ==
 
@@ -80,7 +80,7 @@ An assistant that answers your customers for you: questions about your hours, pr
 
 = Can I try Emma before installing? =
 
-Yes. Open [stimhaus.ai](https://stimhaus.ai/en/bulle), tap **Answer** on the ringing phone and talk to her, for free, from your browser (microphone needed).
+Yes. Open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing phone and talk to her, for free, from your browser (microphone needed).
 
 = Can Emma answer my phone? =
 
@@ -169,6 +169,9 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 12. Configure Emma from every page of your dashboard.
 
 == Changelog ==
+
+= 1.1.1 =
+* Links now point to the new stimhaus.ai home page (stimhaus.ai/en).
 
 = 1.1.0 =
 * Activate Emma in one click: from the plugin settings, open WhatsApp with a message ready to send, confirm with Emma, then click Check and the plugin fetches your Emma code. Pasting the code still works.

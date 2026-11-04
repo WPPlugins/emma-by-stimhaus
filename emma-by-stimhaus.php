@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Emma – AI Receptionist for Phone, Messaging & Website Chat
- * Plugin URI:        https://stimhaus.ai/en/bulle
+ * Plugin URI:        https://stimhaus.ai/en
  * Description:       Adds Emma, your business's AI assistant, to your website. She answers your visitors in their language, on your site and on WhatsApp.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Stimhaus
@@ -21,10 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EMMA_BY_STIMHAUS_VERSION', '1.1.0' );
+define( 'EMMA_BY_STIMHAUS_VERSION', '1.1.1' );
 define( 'EMMA_BY_STIMHAUS_OPTION', 'emma_by_stimhaus' );
 define( 'EMMA_BY_STIMHAUS_SCRIPT', 'https://stimhaus.ai/emma.js' );
-define( 'EMMA_BY_STIMHAUS_SIGNUP', 'https://stimhaus.ai/en/bulle' );
+define( 'EMMA_BY_STIMHAUS_SIGNUP', 'https://stimhaus.ai/en' );
 define( 'EMMA_BY_STIMHAUS_PENDING_OPTION', 'emma_by_stimhaus_pending' );
 define( 'EMMA_BY_STIMHAUS_WA', 'https://wa.me/41225394969' );
 define( 'EMMA_BY_STIMHAUS_TOKEN_TTL', 7 * DAY_IN_SECONDS );
