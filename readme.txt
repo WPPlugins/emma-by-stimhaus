@@ -4,7 +4,7 @@ Tags: ai receptionist, ai chatbot, whatsapp, appointment booking, live chat
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ AI receptionist for small businesses: answers your website visitors and WhatsApp
 **Emma is the AI receptionist for small businesses: salons, barbers, restaurants, practices, shops and more. Swiss made.** She answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
 
 **Talk to Emma right now, before you install anything:** open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing phone and ask her anything. It is free, from your browser (microphone needed).
+
+**Watch the full setup, step by step:**
+
+https://www.youtube.com/watch?v=zAiPzPznjZs
 
 = Why an AI receptionist? =
 
@@ -54,15 +58,15 @@ Send Emma a WhatsApp message, for example "We are closed on 24 December" or "A h
 
 = Plans (USD) =
 
-* **Light**: 90 days free, then 19 USD/month. No credit card. The Emma bubble on your website, Emma WhatsApp, answers about prices, opening hours, address and useful details, in your customer's language, day and night, 100 customer messages per month. We let you know 30 days before the free period ends; cancel at no cost.
-* **Pro**: 49 USD/month. Everything in Light, plus your dedicated Emma WhatsApp number, unlimited messages, bookings taken and managed, takeaway orders, calendar sync, confirmations to the customer, marketing campaigns to your customers that you switch on, and the day's summary every morning by e-mail.
-* **Full**: 99 USD/month, first month free. Everything in Pro, plus Emma on the phone, day and night: she takes and manages bookings by phone, passes messages on via WhatsApp, and every call is transcribed.
+* **Light: 90 days free, then 19 USD/month.** No credit card. The Emma bubble on your website, Emma WhatsApp, answers about prices, opening hours, address and useful details, in your customer's language, day and night, 100 customer messages per month. We let you know 30 days before the free period ends; cancel at no cost.
+* **Pro: 49 USD/month.** Everything in Light, plus your dedicated Emma WhatsApp number, unlimited messages, bookings taken and managed, takeaway orders, calendar sync, confirmations to the customer, marketing campaigns to your customers that you switch on, and the day's summary every morning by e-mail.
+* **Full: 99 USD/month, first month free.** Everything in Pro, plus Emma on the phone, day and night: she takes and manages bookings by phone, passes messages on via WhatsApp, and every call is transcribed.
 
 No commitment. Details: [stimhaus.ai](https://stimhaus.ai/en#prix). This plugin itself is free: it adds Emma to your website once you paste your Emma code.
 
-= Swiss made =
+= 🇨🇭 Swiss made =
 
-Emma is made in Switzerland by Stimhaus, a Swiss company. Your customers' conversations are used to answer them and to show them to you, with no advertising.
+**Emma is made in Switzerland by Stimhaus, a Swiss company.** Your customers' conversations are used to answer them and to show them to you, with no advertising.
 
 == Installation ==
 
@@ -169,6 +173,9 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 12. Configure Emma from every page of your dashboard.
 
 == Changelog ==
+
+= 1.2.0 =
+* After Check, Save or Remove, the plugin clears the page cache of the common cache plugins (WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, SiteGround Optimizer, Autoptimize, Cache Enabler) when they are installed, so the bubble shows up right away. The notice now also says to clear the cache if needed.
 
 = 1.1.1 =
 * Links now point to the new stimhaus.ai home page (stimhaus.ai/en).

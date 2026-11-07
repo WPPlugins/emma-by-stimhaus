@@ -3,7 +3,7 @@
  * Plugin Name:       Emma – AI Receptionist for Phone, Messaging & Website Chat
  * Plugin URI:        https://stimhaus.ai/en
  * Description:       Adds Emma, your business's AI assistant, to your website. She answers your visitors in their language, on your site and on WhatsApp.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Stimhaus
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EMMA_BY_STIMHAUS_VERSION', '1.1.1' );
+define( 'EMMA_BY_STIMHAUS_VERSION', '1.2.0' );
 define( 'EMMA_BY_STIMHAUS_OPTION', 'emma_by_stimhaus' );
 define( 'EMMA_BY_STIMHAUS_SCRIPT', 'https://stimhaus.ai/emma.js' );
 define( 'EMMA_BY_STIMHAUS_SIGNUP', 'https://stimhaus.ai/en' );
@@ -136,12 +136,45 @@ function emma_by_stimhaus_sanitize( $input ) {
 	add_settings_error(
 		EMMA_BY_STIMHAUS_OPTION,
 		'emma_by_stimhaus_saved',
-		esc_html__( 'Saved. Emma now appears on your website.', 'emma-by-stimhaus' ),
+		esc_html__( 'Saved. Emma now appears on your website. If your site uses a cache plugin and you do not see her yet, clear the cache.', 'emma-by-stimhaus' ),
 		'success'
 	);
 	return $parsed;
 }
 
+
+/**
+ * 1.2.0 — After the Emma code is saved, changed or removed (Check, Save, Remove), clears the page cache of the common cache plugins so the bubble
+ * shows up (or disappears) right away. Only functions that exist are called; no request is made; nothing else changes.
+ */
+function emma_by_stimhaus_flush_caches() {
+	if ( function_exists( 'wp_cache_clear_cache' ) ) { // WP Super Cache
+		wp_cache_clear_cache();
+	}
+	if ( function_exists( 'rocket_clean_domain' ) ) { // WP Rocket
+		rocket_clean_domain();
+	}
+	if ( function_exists( 'w3tc_flush_all' ) ) { // W3 Total Cache
+		w3tc_flush_all();
+	}
+	if ( function_exists( 'wpfc_clear_all_cache' ) ) { // WP Fastest Cache
+		wpfc_clear_all_cache( true );
+	}
+	if ( function_exists( 'sg_cachepress_purge_cache' ) ) { // SiteGround Optimizer
+		sg_cachepress_purge_cache();
+	}
+	if ( class_exists( 'autoptimizeCache' ) && method_exists( 'autoptimizeCache', 'clearall' ) ) { // Autoptimize
+		autoptimizeCache::clearall();
+	}
+	do_action( 'litespeed_purge_all' ); // LiteSpeed Cache (nothing happens when the plugin is absent)
+	do_action( 'cache_enabler_clear_complete_cache' ); // Cache Enabler (nothing happens when absent)
+	if ( function_exists( 'wp_cache_flush' ) ) { // WordPress object cache
+		wp_cache_flush();
+	}
+}
+add_action( 'add_option_' . EMMA_BY_STIMHAUS_OPTION, 'emma_by_stimhaus_flush_caches' );
+add_action( 'update_option_' . EMMA_BY_STIMHAUS_OPTION, 'emma_by_stimhaus_flush_caches' );
+add_action( 'delete_option_' . EMMA_BY_STIMHAUS_OPTION, 'emma_by_stimhaus_flush_caches' );
 
 /**
  * 1.1.0 — One-click activation. The plugin creates a random token, puts it in the pre-filled WhatsApp message, and, when the owner clicks
@@ -278,7 +311,7 @@ function emma_by_stimhaus_render_check_notice() {
 		return;
 	}
 	$messages = array(
-		'ready'   => array( 'notice-success', __( 'Saved. Emma now appears on your website.', 'emma-by-stimhaus' ) ),
+		'ready'   => array( 'notice-success', __( 'Saved. Emma now appears on your website. If your site uses a cache plugin and you do not see her yet, clear the cache.', 'emma-by-stimhaus' ) ),
 		'pending' => array( 'notice-info', __( 'Emma has not finished the activation with you on WhatsApp yet. Answer her there, then come back and click Check.', 'emma-by-stimhaus' ) ),
 		'expired' => array( 'notice-warning', __( 'This activation link has expired or was already used. Click “Activate Emma on WhatsApp” to get a new one, or paste the code Emma sent you.', 'emma-by-stimhaus' ) ),
 		'error'   => array( 'notice-error', __( 'Stimhaus could not be reached right now. Try again in a moment, or paste the code Emma sent you on WhatsApp.', 'emma-by-stimhaus' ) ),
