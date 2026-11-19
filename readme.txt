@@ -1,18 +1,18 @@
-=== Emma – AI Receptionist for Phone, Messaging & Website Chat ===
+=== Emma AI Receptionist & Chat – Answering Service for Phone, Messaging & Website ===
 Contributors: stimhaus
-Tags: ai receptionist, ai chatbot, whatsapp, appointment booking, live chat
+Tags: ai receptionist, virtual receptionist, answering service, ai chatbot, appointment booking
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI receptionist for small businesses: answers your website visitors and WhatsApp day and night, in their language. Phone calls on Full. 90 days free.
+AI receptionist and answering service for small businesses: website chat and messages answered 24/7, in your customer's language. 90 days free.
 
 == Description ==
 
-**Emma is the AI receptionist for small businesses: salons, barbers, restaurants, practices, shops and more. Swiss made.** She answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
+**Emma is an AI receptionist and answering service for small businesses: salons, barbers, restaurants, practices, shops and more. Swiss made.** Like a virtual receptionist, she answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
 
 **Talk to Emma right now, before you install anything:** open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing phone and ask her anything. It is free, from your browser (microphone needed).
 
@@ -38,9 +38,13 @@ Emma answers all of them, the way you would, and lets you know what matters.
 * **Takeaway orders (Pro and Full)**: Emma takes your customers' takeaway orders.
 * **Your own Emma WhatsApp number (Pro and Full)**.
 
-= You set her up by talking to her =
+= Run Emma from your phone =
 
-Send Emma a WhatsApp message, for example "We are closed on 24 December" or "A haircut is 45 CHF", and she uses it right away. On Pro and Full, you can also teach her your business from your dashboard, with the **Configure Emma** button.
+Wherever you are, send Emma a WhatsApp message: "We are now closed on Mondays", "A haircut is 45 CHF", "We now offer beard trims". She updates your hours, prices and services right away, and your customers get the new answer.
+
+On Pro, on your dedicated WhatsApp number, you can also give her dated closures ("Closed this Saturday") and ready-made answers ("Free delivery this month"): she applies them right away and tells the customers who ask her on that number.
+
+On Pro and Full, you can also teach her your business from your dashboard, with the **Configure Emma** button.
 
 = You stay in control =
 
@@ -88,7 +92,15 @@ Yes. Open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing p
 
 = Can Emma answer my phone? =
 
-Yes, on the Full plan (99 USD/month, first month free). Emma answers the calls to your Emma number day and night. You can forward your usual number to her: the forwarding codes are in your dashboard.
+Yes, on the Full plan (99 USD/month, first month free). Emma answers the calls to your Emma number day and night. You can forward your usual number to her: the forwarding codes are in your dashboard. Phone availability depends on your country: ask us before you subscribe.
+
+= Is Emma a virtual receptionist or an answering service? =
+
+Both. Emma answers your customers' questions like a receptionist (hours, prices, address, services), on your website and on WhatsApp, and on the Full plan she answers your phone. Unlike a human answering service, she is there day and night, in your customer's language.
+
+= Which WhatsApp number does Emma use? =
+
+On Light, Emma answers from the shared Stimhaus WhatsApp number. On Pro and Full, your business gets its own dedicated WhatsApp number.
 
 = Do I need a Stimhaus account? =
 
@@ -160,7 +172,7 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 == Screenshots ==
 
 1. Every visitor gets an answer, day and night, with the hours, services and prices you gave Emma.
-2. Change anything from anywhere: one WhatsApp message to Emma, and your visitors get the new answer right away.
+2. Change your hours, prices and services from anywhere: one WhatsApp message to Emma, and your visitors get the new answer right away.
 3. The conversation continues on WhatsApp.
 4. Emma answers in your visitor's language.
 5. On Pro and Full, the day's summary in your inbox every morning.
@@ -173,6 +185,9 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 12. Configure Emma from every page of your dashboard.
 
 == Changelog ==
+
+= 1.2.1 =
+* Listing text: clearer description of what you can change from WhatsApp on each plan, and new questions in the FAQ. No change to how the plugin works.
 
 = 1.2.0 =
 * After Check, Save or Remove, the plugin clears the page cache of the common cache plugins (WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, SiteGround Optimizer, Autoptimize, Cache Enabler) when they are installed, so the bubble shows up right away. The notice now also says to clear the cache if needed.
