@@ -9,3 +9,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 delete_option( 'emma_by_stimhaus' );
 delete_option( 'emma_by_stimhaus_pending' );
+delete_option( 'emma_by_stimhaus_review' ); // 1.3.0 — review request (start date, already answered)

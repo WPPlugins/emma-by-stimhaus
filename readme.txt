@@ -1,14 +1,14 @@
 === Emma AI Receptionist & Chat – Answering Service for Phone, Messaging & Website ===
 Contributors: stimhaus
-Tags: ai receptionist, virtual receptionist, answering service, ai chatbot, appointment booking
+Tags: ai receptionist, woocommerce, answering service, ai chatbot, appointment booking
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI receptionist and answering service for small businesses: website chat and messages answered 24/7, in your customer's language. 90 days free.
+Chat on your website, WhatsApp and phone calls: one AI receptionist answers everywhere, own WhatsApp number on Pro. Light free: 100 replies/month.
 
 == Description ==
 
@@ -57,12 +57,12 @@ On Pro and Full, you can also teach her your business from your dashboard, with 
 * **Hair salons, barbers, beauty and spas**: hours, prices, bookings, by chat and by phone.
 * **Restaurants and cafés**: opening hours, menu questions, bookings and takeaway orders.
 * **Practices** (dentists, physiotherapists, vets and more): opening hours, address, appointments.
-* **Shops and WooCommerce stores**: product questions, delivery, opening hours.
+* **Shops and WooCommerce stores**: Emma learns your WooCommerce products, prices, sizes and stock by herself, answers product questions, delivery and opening hours, and sends a link that puts the right item in the cart.
 * **Web agencies and freelancers**: add Emma to the WordPress sites you build for your clients; each business activates its own Emma.
 
 = Plans (USD) =
 
-* **Light: 90 days free, then 19 USD/month.** No credit card. The Emma bubble on your website, Emma WhatsApp, answers about prices, opening hours, address and useful details, in your customer's language, day and night, 100 customer messages per month. We let you know 30 days before the free period ends; cancel at no cost.
+* **Light: free**, up to 100 replies from Emma per month. No credit card. The Emma bubble on your website, Emma WhatsApp, answers about prices, opening hours, address and useful details, in your customer's language, day and night.
 * **Pro: 49 USD/month.** Everything in Light, plus your dedicated Emma WhatsApp number, unlimited messages, bookings taken and managed, takeaway orders, calendar sync, confirmations to the customer, marketing campaigns to your customers that you switch on, and the day's summary every morning by e-mail.
 * **Full: 99 USD/month, first month free.** Everything in Pro, plus Emma on the phone, day and night: she takes and manages bookings by phone, passes messages on via WhatsApp, and every call is transcribed.
 
@@ -75,8 +75,8 @@ No commitment. Details: [stimhaus.ai](https://stimhaus.ai/en#prix). This plugin 
 == Installation ==
 
 1. Install and activate the plugin.
-2. Open **Settings → Emma by Stimhaus** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send (about 2 minutes). Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
-3. Once you have confirmed with Emma, come back to **Settings → Emma by Stimhaus** and click **Check**. Emma appears on your website. You can also paste the code Emma sends you on WhatsApp and click **Save**.
+2. Open **Settings → Emma AI Receptionist** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send (about 2 minutes). Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
+3. Once you have confirmed with Emma, come back to **Settings → Emma AI Receptionist** and click **Check**. Emma appears on your website. You can also paste the code Emma sends you on WhatsApp and click **Save**.
 
 Want Pro or Full right away? You can activate them directly, without starting on Light: [stimhaus.ai](https://stimhaus.ai/en#prix).
 
@@ -112,7 +112,7 @@ When you click **Activate Emma on WhatsApp** in the plugin settings, the plugin 
 
 = How much does it cost? =
 
-Light: 90 days free, then 19 USD/month, no credit card. Pro: 49 USD/month. Full: 99 USD/month, first month free. No commitment.
+Light: free, up to 100 replies from Emma per month, no credit card. Beyond that, Emma gives your customers your number to reach you, and you are notified at 80% and 100%. The counter resets on the 1st of the month. Pro: 49 USD/month. Full: 99 USD/month, first month free. No commitment.
 
 = Which languages does Emma speak? =
 
@@ -136,7 +136,7 @@ Nothing goes live without your approval: Emma shows you what she will tell your 
 
 = Does it work with WooCommerce? =
 
-Yes, the bubble works on WooCommerce stores like on any WordPress site. Emma answers with what you tell her about your products, prices and delivery.
+Yes. Give Emma your store address and she learns your WooCommerce catalog by herself: products, prices, options such as size or color, and what is in stock. When a customer wants to buy, she sends a link that puts the right item and option in the cart. If your store blocks automated visitors, Emma cannot read it yet: you can still tell her your main products.
 
 = Does the plugin slow down my site? =
 
@@ -148,15 +148,19 @@ Yes. Install the plugin on each client's site; each business activates its own E
 
 = Can I cancel? =
 
-Yes, at any time, at no cost. On Light, we let you know 30 days before the free period ends.
+Yes, at any time, at no cost. If we change or end the free Light plan, we let you know at least 30 days in advance.
 
 = Where do I get help? =
 
 Ask your question in the support forum of this plugin, or write to admin@stimhaus.ch.
 
+= Can an AI agent set up Emma for me? =
+
+Yes, on WordPress 6.9 or later. Since version 1.3.0 the plugin registers three abilities (WordPress Abilities API): `emma-by-stimhaus/status`, `emma-by-stimhaus/connect` and `emma-by-stimhaus/disconnect`. An AI agent that acts for an administrator of your site, for example through the WordPress MCP Adapter, can read whether Emma is connected, save your Emma code and remove it. They are limited to administrators, like the settings page. Activating Emma itself stays in your hands: you confirm with her on WhatsApp.
+
 = How do I remove Emma? =
 
-In **Settings → Emma by Stimhaus**, tick "Remove Emma from my website" and click Save, or deactivate the plugin.
+In **Settings → Emma AI Receptionist**, tick "Remove Emma from my website" and click Save, or deactivate the plugin.
 
 == External services ==
 
@@ -166,6 +170,7 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 * **When a page loads**: the bubble asks the Stimhaus server (`https://stimhaus.ch`) for your Emma settings (your site number only) and records that it was shown on your site (your domain name only; nothing about the visitor).
 * **What is sent, and when**: when a visitor writes to Emma in the bubble, their message, your site number, the visitor's language and a random conversation identifier are sent to the Stimhaus server (`https://stimhaus.ch`) so that Emma can answer. On a product page, the product name and its address are sent too. When a visitor taps "Continue on WhatsApp", the bubble records one click for your site (site number only), and the conversation then continues on WhatsApp (a Meta service).
 * **When you activate Emma from the plugin settings (since 1.1.0)**: clicking **Activate Emma on WhatsApp** only opens WhatsApp with a pre-filled message that contains a random activation token created by the plugin (no personal data). Clicking **Check** sends this token to the Stimhaus server (`https://stimhaus.ch`) to ask whether your activation is complete; if it is, the server returns your Emma site number and business name, which the plugin saves. No request is made when the plugin is installed, activated or updated, nor when you open other admin pages.
+* **Abilities for AI agents (since 1.3.0, WordPress 6.9 or later)**: when an administrator, or an AI agent acting for an administrator, runs the `emma-by-stimhaus/connect` ability without a code, the plugin makes the same request as the **Check** button (the same token, to the same server). With a code, and for `status` and `disconnect`, no request is made. The token is never returned by the abilities.
 * **Terms of service**: [https://stimhaus.ai/en/cgv](https://stimhaus.ai/en/cgv)
 * **Privacy policy**: [https://stimhaus.ai/en/confidentialite](https://stimhaus.ai/en/confidentialite)
 
@@ -177,7 +182,7 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 4. Emma answers in your visitor's language.
 5. On Pro and Full, the day's summary in your inbox every morning.
 6. Nothing goes live without your approval.
-7. Settings → Emma by Stimhaus: paste your Emma code.
+7. Settings → Emma AI Receptionist: paste your Emma code.
 8. Pro: your own WhatsApp number, and Emma books appointments herself.
 9. Full: Emma picks up your phone, day and night.
 10. Your calls in your dashboard: every call transcribed.
@@ -185,6 +190,12 @@ This plugin connects your website to **Emma by Stimhaus**, an AI assistant servi
 12. Configure Emma from every page of your dashboard.
 
 == Changelog ==
+
+= 1.3.0 =
+* The plugin now has the same name as its listing, and its page is now **Settings → Emma AI Receptionist**.
+* Once Emma is on your website, the settings page has three buttons: open your Stimhaus dashboard, talk to Emma on WhatsApp, go Pro. They are links only; nothing is sent.
+* Once, 14 days after you connect Emma, a short message asks whether you would like to leave a review on WordPress.org. One click hides it for good.
+* New, on WordPress 6.9 or later: three abilities for AI agents (WordPress Abilities API, usable through the WordPress MCP Adapter): `emma-by-stimhaus/status` (is Emma connected?), `emma-by-stimhaus/connect` (save the Emma code, or check the activation like the Check button) and `emma-by-stimhaus/disconnect` (remove Emma). Administrators only. Nothing changes on older WordPress versions or on the settings page.
 
 = 1.2.1 =
 * Listing text: clearer description of what you can change from WhatsApp on each plan, and new questions in the FAQ. No change to how the plugin works.

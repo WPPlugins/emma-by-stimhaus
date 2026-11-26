@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Emma – AI Receptionist & Answering Service for Phone, Messaging & Website Chat
+ * Plugin Name:       Emma AI Receptionist & Chat – Answering Service for Phone, Messaging & Website
  * Plugin URI:        https://stimhaus.ai/en
  * Description:       Adds Emma, your business's AI assistant, to your website. She answers your visitors in their language, on your site and on WhatsApp.
- * Version:           1.2.1
+ * Version:           1.3.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Stimhaus
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EMMA_BY_STIMHAUS_VERSION', '1.2.1' );
+define( 'EMMA_BY_STIMHAUS_VERSION', '1.3.0' );
 define( 'EMMA_BY_STIMHAUS_OPTION', 'emma_by_stimhaus' );
 define( 'EMMA_BY_STIMHAUS_SCRIPT', 'https://stimhaus.ai/emma.js' );
 define( 'EMMA_BY_STIMHAUS_SIGNUP', 'https://stimhaus.ai/en' );
@@ -251,14 +251,11 @@ function emma_by_stimhaus_handle_new_link() {
 add_action( 'admin_post_emma_by_stimhaus_new_link', 'emma_by_stimhaus_handle_new_link' );
 
 /**
- * « Check » (admin-post, nonce + capability): the ONLY request to the Stimhaus server made by the plugin itself.
- * Sends the pending token (POST, JSON body) and saves the Emma code when the activation is complete.
+ * The ONLY request to the Stimhaus server made by the plugin itself: sends the pending token (POST, JSON body) and saves the Emma code
+ * when the activation is complete. Called by the « Check » button and, since 1.3.0, by the « connect » ability; the caller checks the rights.
+ * Returns 'ready', 'pending', 'expired' or 'error'.
  */
-function emma_by_stimhaus_handle_check() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You are not allowed to do this.', 'emma-by-stimhaus' ) );
-	}
-	check_admin_referer( 'emma_by_stimhaus_check' );
+function emma_by_stimhaus_run_check() {
 	$result  = 'error';
 	$pending = emma_by_stimhaus_get_pending();
 	if ( null === $pending ) {
@@ -296,6 +293,18 @@ function emma_by_stimhaus_handle_check() {
 			}
 		}
 	}
+	return $result;
+}
+
+/**
+ * « Check » (admin-post, nonce + capability): runs the request above, then shows the result on the settings page.
+ */
+function emma_by_stimhaus_handle_check() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'emma-by-stimhaus' ) );
+	}
+	check_admin_referer( 'emma_by_stimhaus_check' );
+	$result = emma_by_stimhaus_run_check();
 	wp_safe_redirect( add_query_arg( 'emma_check', $result, emma_by_stimhaus_settings_url() ) );
 	exit;
 }
@@ -324,12 +333,12 @@ function emma_by_stimhaus_render_check_notice() {
 }
 
 /**
- * Admin page: Settings → Emma by Stimhaus.
+ * Admin page: Settings → Emma AI Receptionist (1.3.0: same name as the plugin listing; before: « Emma by Stimhaus »).
  */
 function emma_by_stimhaus_add_menu() {
 	add_options_page(
-		__( 'Emma by Stimhaus', 'emma-by-stimhaus' ),
-		__( 'Emma by Stimhaus', 'emma-by-stimhaus' ),
+		__( 'Emma AI Receptionist', 'emma-by-stimhaus' ),
+		__( 'Emma AI Receptionist', 'emma-by-stimhaus' ),
 		'manage_options',
 		'emma-by-stimhaus',
 		'emma_by_stimhaus_render_page'
@@ -345,18 +354,32 @@ function emma_by_stimhaus_render_page() {
 	$active   = $settings['site'] > 0;
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Emma by Stimhaus', 'emma-by-stimhaus' ); ?></h1>
+		<h1><?php esc_html_e( 'Emma AI Receptionist', 'emma-by-stimhaus' ); ?></h1>
 		<?php // Les messages (enregistré / code non reconnu) sont affichés par WordPress lui-même sur les pages Réglages. ?>
 		<?php emma_by_stimhaus_render_check_notice(); ?>
 
 		<?php if ( $active ) : ?>
-			<p><strong><?php esc_html_e( 'Emma is on your website.', 'emma-by-stimhaus' ); ?></strong>
+			<p><strong><?php esc_html_e( 'Emma is answering on your website.', 'emma-by-stimhaus' ); ?></strong>
 			<?php
 			/* translators: %d: Emma site number. */
 			echo esc_html( sprintf( __( 'Site number: %d', 'emma-by-stimhaus' ), $settings['site'] ) );
 			?>
 			</p>
-			<p><?php esc_html_e( 'To change what Emma tells your visitors (hours, services, prices…), just message her on WhatsApp.', 'emma-by-stimhaus' ); ?></p>
+			<?php // 1.3.0 — trois boutons (simples liens, aucune requête) : tableau de bord, Emma sur WhatsApp, passer au Pro. ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><a class="button button-primary" href="<?php echo esc_url( emma_by_stimhaus_dashboard_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open my dashboard', 'emma-by-stimhaus' ); ?></a></th>
+					<td><?php esc_html_e( 'Read your conversations and reply yourself.', 'emma-by-stimhaus' ); ?></td>
+				</tr>
+				<tr>
+					<th scope="row"><a class="button" href="<?php echo esc_url( EMMA_BY_STIMHAUS_WA ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Talk to Emma on WhatsApp', 'emma-by-stimhaus' ); ?></a></th>
+					<td><?php esc_html_e( 'Change your hours, prices or services.', 'emma-by-stimhaus' ); ?></td>
+				</tr>
+				<tr>
+					<th scope="row"><a class="button" href="<?php echo esc_url( emma_by_stimhaus_dashboard_url( 'pro' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Go Pro', 'emma-by-stimhaus' ); ?></a></th>
+					<td><?php esc_html_e( 'Your own WhatsApp number, and Emma takes your bookings.', 'emma-by-stimhaus' ); ?></td>
+				</tr>
+			</table>
 		<?php else : ?>
 			<p><?php esc_html_e( 'Emma answers your visitors in their language, on your website and on WhatsApp.', 'emma-by-stimhaus' ); ?></p>
 			<?php
@@ -428,6 +451,116 @@ function emma_by_stimhaus_render_page() {
 		</p>
 	</div>
 	<?php
+}
+
+/**
+ * 1.3.0 — Stimhaus dashboard address in the admin language (fr = no prefix, en, de). With $plan = 'pro', the login page then opens
+ * the Pro subscription (same link as stimhaus.ai: /dashboard/login?upgrade=pro). Links only: the plugin sends nothing.
+ */
+function emma_by_stimhaus_dashboard_url( $plan = '' ) {
+	$lang = emma_by_stimhaus_admin_lang();
+	$url  = 'https://stimhaus.ai' . ( 'fr' === $lang ? '' : '/' . $lang ) . '/dashboard/login';
+	if ( 'pro' === $plan ) {
+		$url .= '?upgrade=pro';
+	}
+	return $url;
+}
+
+/**
+ * 1.3.0 — Review request: once, 14 days after Emma was first saved on this site, on the WordPress dashboard and on the Emma page only,
+ * for administrators. « Leave a review » or « No thanks » hides it for good. Nothing is sent to Stimhaus; nothing is offered in return.
+ */
+define( 'EMMA_BY_STIMHAUS_REVIEW_OPTION', 'emma_by_stimhaus_review' );
+define( 'EMMA_BY_STIMHAUS_REVIEW_DELAY', 14 * DAY_IN_SECONDS );
+define( 'EMMA_BY_STIMHAUS_REVIEW_URL', 'https://wordpress.org/support/plugin/emma-by-stimhaus/reviews/#new-post' );
+
+function emma_by_stimhaus_get_review() {
+	$saved = get_option( EMMA_BY_STIMHAUS_REVIEW_OPTION, array() );
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+	return array(
+		'since' => isset( $saved['since'] ) ? (int) $saved['since'] : 0,
+		'done'  => ! empty( $saved['done'] ),
+	);
+}
+
+/**
+ * Starts the 14 days when Emma is saved for the first time (also for sites updated from an older version: from the first admin visit).
+ */
+function emma_by_stimhaus_review_start() {
+	$review = emma_by_stimhaus_get_review();
+	if ( $review['since'] > 0 || $review['done'] ) {
+		return;
+	}
+	$settings = emma_by_stimhaus_get_settings();
+	if ( $settings['site'] < 1 ) {
+		return;
+	}
+	update_option(
+		EMMA_BY_STIMHAUS_REVIEW_OPTION,
+		array(
+			'since' => time(),
+			'done'  => false,
+		),
+		false
+	);
+}
+add_action( 'admin_init', 'emma_by_stimhaus_review_start' );
+
+function emma_by_stimhaus_review_render_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'settings_page_emma-by-stimhaus' ), true ) ) {
+		return;
+	}
+	$settings = emma_by_stimhaus_get_settings();
+	$review   = emma_by_stimhaus_get_review();
+	if ( $settings['site'] < 1 || $review['done'] || $review['since'] < 1 || $review['since'] + EMMA_BY_STIMHAUS_REVIEW_DELAY > time() ) {
+		return;
+	}
+	$leave = wp_nonce_url( admin_url( 'admin-post.php?action=emma_by_stimhaus_review&choice=leave' ), 'emma_by_stimhaus_review' );
+	$no    = wp_nonce_url( admin_url( 'admin-post.php?action=emma_by_stimhaus_review&choice=no' ), 'emma_by_stimhaus_review' );
+	echo '<div class="notice notice-info"><p>' . esc_html__( 'Is Emma helping you? Help Emma too: a short review on WordPress.org helps other businesses find her.', 'emma-by-stimhaus' ) . '</p><p>'
+		. '<a class="button button-primary" href="' . esc_url( $leave ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Leave a review', 'emma-by-stimhaus' ) . '</a> '
+		. '<a class="button" href="' . esc_url( $no ) . '">' . esc_html__( 'No thanks', 'emma-by-stimhaus' ) . '</a></p></div>';
+}
+add_action( 'admin_notices', 'emma_by_stimhaus_review_render_notice' );
+
+/**
+ * « Leave a review » / « No thanks » (admin-post, nonce + capability): hides the request for good, then opens the review page or comes back.
+ */
+function emma_by_stimhaus_handle_review() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'emma-by-stimhaus' ) );
+	}
+	check_admin_referer( 'emma_by_stimhaus_review' );
+	$review = emma_by_stimhaus_get_review();
+	update_option(
+		EMMA_BY_STIMHAUS_REVIEW_OPTION,
+		array(
+			'since' => $review['since'],
+			'done'  => true,
+		),
+		false
+	);
+	$choice = isset( $_GET['choice'] ) ? sanitize_key( wp_unslash( $_GET['choice'] ) ) : '';
+	if ( 'leave' === $choice ) {
+		add_filter( 'allowed_redirect_hosts', 'emma_by_stimhaus_review_allowed_host' );
+		wp_safe_redirect( EMMA_BY_STIMHAUS_REVIEW_URL );
+		exit;
+	}
+	$back = wp_get_referer();
+	wp_safe_redirect( $back ? $back : admin_url() );
+	exit;
+}
+add_action( 'admin_post_emma_by_stimhaus_review', 'emma_by_stimhaus_handle_review' );
+
+function emma_by_stimhaus_review_allowed_host( $hosts ) {
+	$hosts[] = 'wordpress.org';
+	return $hosts;
 }
 
 /**
@@ -503,3 +636,294 @@ function emma_by_stimhaus_script_tag( $tag, $handle ) {
 	return preg_replace( '/<script\b/i', '<script' . $attrs, $tag, 1 );
 }
 add_filter( 'script_loader_tag', 'emma_by_stimhaus_script_tag', 10, 2 );
+
+/**
+ * 1.3.0 — Abilities (WordPress 6.9+). An AI agent acting for an administrator (through the WordPress MCP Adapter or the REST API)
+ * can read Emma's state on this site, connect the Emma code and remove it. Same rights as the settings page (manage_options),
+ * same functions as the buttons of the settings page. On a WordPress without the Abilities API, nothing below is ever called.
+ * The pending activation token is never returned.
+ */
+function emma_by_stimhaus_abilities_enabled() {
+	/**
+	 * Filters whether the Emma abilities are registered. Return false to turn them off.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param bool $enabled Default true.
+	 */
+	return (bool) apply_filters( 'emma_by_stimhaus_abilities_enabled', true );
+}
+
+/**
+ * Ability category « Emma by Stimhaus ».
+ */
+function emma_by_stimhaus_register_ability_category() {
+	if ( ! function_exists( 'wp_register_ability_category' ) || ! emma_by_stimhaus_abilities_enabled() ) {
+		return;
+	}
+	wp_register_ability_category(
+		'emma-by-stimhaus',
+		array(
+			'label'       => __( 'Emma by Stimhaus', 'emma-by-stimhaus' ),
+			'description' => __( 'Abilities to check and connect Emma, the AI receptionist by Stimhaus, on this website.', 'emma-by-stimhaus' ),
+		)
+	);
+}
+add_action( 'wp_abilities_api_categories_init', 'emma_by_stimhaus_register_ability_category' );
+
+/**
+ * Same right as the settings page.
+ */
+function emma_by_stimhaus_ability_permission( $input = null ) {
+	return current_user_can( 'manage_options' );
+}
+
+/**
+ * Emma's state on this site, as returned by the three abilities. Never contains the activation token.
+ */
+function emma_by_stimhaus_ability_state() {
+	$settings  = emma_by_stimhaus_get_settings();
+	$connected = $settings['site'] > 0;
+	return array(
+		'plugin_version'     => EMMA_BY_STIMHAUS_VERSION,
+		'connected'          => $connected,
+		'site_number'        => $settings['site'],
+		'business_name'      => $settings['name'],
+		'bubble_on_site'     => $connected,
+		'activation_pending' => null !== emma_by_stimhaus_get_pending(),
+		'settings_url'       => emma_by_stimhaus_settings_url(),
+	);
+}
+
+/**
+ * JSON Schema properties of the state above.
+ */
+function emma_by_stimhaus_ability_state_schema() {
+	return array(
+		'plugin_version'     => array(
+			'type'        => 'string',
+			'description' => __( 'Version of the Emma plugin active on this site.', 'emma-by-stimhaus' ),
+		),
+		'connected'          => array(
+			'type'        => 'boolean',
+			'description' => __( 'True when an Emma code is saved on this site.', 'emma-by-stimhaus' ),
+		),
+		'site_number'        => array(
+			'type'        => 'integer',
+			'description' => __( 'Emma site number saved on this site (0 when none).', 'emma-by-stimhaus' ),
+		),
+		'business_name'      => array(
+			'type'        => 'string',
+			'description' => __( 'Business name saved with the Emma code (may be empty).', 'emma-by-stimhaus' ),
+		),
+		'bubble_on_site'     => array(
+			'type'        => 'boolean',
+			'description' => __( 'True when the plugin adds the Emma chat bubble script to the public pages of this site. A page cache can delay it.', 'emma-by-stimhaus' ),
+		),
+		'activation_pending' => array(
+			'type'        => 'boolean',
+			'description' => __( 'True when an unused activation link created by the settings page is waiting on this site. It does not tell whether the owner has confirmed with Emma on WhatsApp. The token itself is never returned.', 'emma-by-stimhaus' ),
+		),
+		'settings_url'       => array(
+			'type'        => 'string',
+			'description' => __( 'Address of the Emma settings page, where the site owner clicks “Activate Emma on WhatsApp”.', 'emma-by-stimhaus' ),
+		),
+	);
+}
+
+/**
+ * « status »: read only.
+ */
+function emma_by_stimhaus_ability_status() {
+	return emma_by_stimhaus_ability_state();
+}
+
+/**
+ * « connect »: with a code, does what « Save » does (same reading of the code, no request);
+ * without a code, does what « Check » does (same request, same token, same saving).
+ */
+function emma_by_stimhaus_ability_connect( $input = array() ) {
+	$code = ( is_array( $input ) && isset( $input['code'] ) && is_string( $input['code'] ) ) ? trim( $input['code'] ) : '';
+	if ( '' !== $code ) {
+		$parsed = emma_by_stimhaus_parse_code( $code );
+		if ( null === $parsed ) {
+			return new WP_Error(
+				'emma_by_stimhaus_invalid',
+				__( 'This code was not recognized. Paste the whole line Emma sent you on WhatsApp (the one that contains data-site), or only your site number.', 'emma-by-stimhaus' ),
+				array( 'status' => 400 )
+			);
+		}
+		$current = emma_by_stimhaus_get_settings();
+		if ( '' === $parsed['name'] && $parsed['site'] === $current['site'] ) {
+			$parsed['name'] = $current['name'];
+		}
+		update_option( EMMA_BY_STIMHAUS_OPTION, $parsed );
+		$result = 'ready';
+	} else {
+		$result = emma_by_stimhaus_run_check();
+	}
+	$state = emma_by_stimhaus_ability_state();
+	if ( 'ready' === $result && ! $state['connected'] ) {
+		$result = 'error';
+	}
+	$messages = array(
+		'ready'   => __( 'Saved. Emma now appears on your website. If your site uses a cache plugin and you do not see her yet, clear the cache.', 'emma-by-stimhaus' ),
+		'pending' => __( 'Emma has not finished the activation with you on WhatsApp yet. Answer her there, then come back and click Check.', 'emma-by-stimhaus' ),
+		'expired' => __( 'This activation link has expired or was already used. Click “Activate Emma on WhatsApp” to get a new one, or paste the code Emma sent you.', 'emma-by-stimhaus' ),
+		'error'   => __( 'Stimhaus could not be reached right now. Try again in a moment, or paste the code Emma sent you on WhatsApp.', 'emma-by-stimhaus' ),
+	);
+	return array_merge(
+		array(
+			'result'  => $result,
+			'message' => $messages[ $result ],
+		),
+		$state
+	);
+}
+
+/**
+ * « disconnect »: does what « Remove Emma from my website » does. Emma leaves the public pages; the Stimhaus account is not changed.
+ */
+function emma_by_stimhaus_ability_disconnect() {
+	$before = emma_by_stimhaus_get_settings();
+	if ( $before['site'] > 0 ) {
+		delete_option( EMMA_BY_STIMHAUS_OPTION );
+	}
+	$state = emma_by_stimhaus_ability_state();
+	if ( $state['connected'] ) {
+		return new WP_Error(
+			'emma_by_stimhaus_not_removed',
+			__( 'Emma could not be removed. Open the Emma settings page, tick “Remove Emma from my website” and click Save.', 'emma-by-stimhaus' ),
+			array( 'status' => 500 )
+		);
+	}
+	return array_merge(
+		array( 'removed' => $before['site'] > 0 ),
+		$state
+	);
+}
+
+/**
+ * Registers the three abilities. Exposed to the REST API and to the WordPress MCP Adapter; each call is still checked against manage_options.
+ */
+function emma_by_stimhaus_register_abilities() {
+	if ( ! function_exists( 'wp_register_ability' ) || ! emma_by_stimhaus_abilities_enabled() ) {
+		return;
+	}
+	$state_schema = emma_by_stimhaus_ability_state_schema();
+
+	wp_register_ability(
+		'emma-by-stimhaus/status',
+		array(
+			'label'               => __( 'Get Emma status', 'emma-by-stimhaus' ),
+			'description'         => __( 'Tells whether Emma, the AI receptionist by Stimhaus, is connected to this website: plugin version, saved Emma site number and business name, and whether the chat bubble is added to the public pages. Read only.', 'emma-by-stimhaus' ),
+			'category'            => 'emma-by-stimhaus',
+			'output_schema'       => array(
+				'type'                 => 'object',
+				'properties'           => $state_schema,
+				'additionalProperties' => false,
+			),
+			'execute_callback'    => 'emma_by_stimhaus_ability_status',
+			'permission_callback' => 'emma_by_stimhaus_ability_permission',
+			'meta'                => array(
+				'annotations'  => array(
+					'readonly'    => true,
+					'destructive' => false,
+					'idempotent'  => true,
+				),
+				'show_in_rest' => true,
+				'mcp'          => array(
+					'public' => true,
+				),
+			),
+		)
+	);
+
+	wp_register_ability(
+		'emma-by-stimhaus/connect',
+		array(
+			'label'               => __( 'Connect Emma', 'emma-by-stimhaus' ),
+			'description'         => __( 'Connects Emma to this website. Give the Emma code the site owner received from Emma on WhatsApp (the whole script line, or only the site number): it is saved and the chat bubble appears on the public pages. Without a code, it checks with Stimhaus whether the activation started from the Emma settings page is complete, like the Check button. Only the site owner can activate Emma, by confirming with her on WhatsApp.', 'emma-by-stimhaus' ),
+			'category'            => 'emma-by-stimhaus',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'properties'           => array(
+					'code' => array(
+						'type'        => 'string',
+						'description' => __( 'Optional. The Emma code: the whole line Emma sent on WhatsApp (the one that contains data-site), or only the site number.', 'emma-by-stimhaus' ),
+						'maxLength'   => 2000,
+					),
+				),
+				'additionalProperties' => false,
+				'default'              => array(),
+			),
+			'output_schema'       => array(
+				'type'                 => 'object',
+				'properties'           => array_merge(
+					array(
+						'result'  => array(
+							'type'        => 'string',
+							'enum'        => array( 'ready', 'pending', 'expired', 'error' ),
+							'description' => __( 'ready: Emma is connected. pending: the owner has not finished with Emma on WhatsApp. expired: no valid activation link, start again from the settings page or give the code. error: Stimhaus could not be reached.', 'emma-by-stimhaus' ),
+						),
+						'message' => array(
+							'type'        => 'string',
+							'description' => __( 'What to tell the site owner.', 'emma-by-stimhaus' ),
+						),
+					),
+					$state_schema
+				),
+				'additionalProperties' => false,
+			),
+			'execute_callback'    => 'emma_by_stimhaus_ability_connect',
+			'permission_callback' => 'emma_by_stimhaus_ability_permission',
+			'meta'                => array(
+				'annotations'  => array(
+					'readonly'    => false,
+					'destructive' => false,
+					'idempotent'  => false,
+				),
+				'show_in_rest' => true,
+				'mcp'          => array(
+					'public' => true,
+				),
+			),
+		)
+	);
+
+	wp_register_ability(
+		'emma-by-stimhaus/disconnect',
+		array(
+			'label'               => __( 'Remove Emma', 'emma-by-stimhaus' ),
+			'description'         => __( 'Removes Emma from this website, like the “Remove Emma from my website” box: the saved Emma code is deleted and the chat bubble leaves the public pages. The Stimhaus account and subscription are not changed.', 'emma-by-stimhaus' ),
+			'category'            => 'emma-by-stimhaus',
+			'output_schema'       => array(
+				'type'                 => 'object',
+				'properties'           => array_merge(
+					array(
+						'removed' => array(
+							'type'        => 'boolean',
+							'description' => __( 'True when an Emma code was saved and has just been deleted; false when there was none.', 'emma-by-stimhaus' ),
+						),
+					),
+					$state_schema
+				),
+				'additionalProperties' => false,
+			),
+			'execute_callback'    => 'emma_by_stimhaus_ability_disconnect',
+			'permission_callback' => 'emma_by_stimhaus_ability_permission',
+			'meta'                => array(
+				'annotations'  => array(
+					'readonly'    => false,
+					'destructive' => true,
+					'idempotent'  => true,
+				),
+				'show_in_rest' => true,
+				'mcp'          => array(
+					'public' => true,
+				),
+			),
+		)
+	);
+}
+add_action( 'wp_abilities_api_init', 'emma_by_stimhaus_register_abilities' );
