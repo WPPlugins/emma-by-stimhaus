@@ -1,6 +1,6 @@
 === Emma AI Receptionist & Chat – Answering Service for Phone, Messaging & Website ===
 Contributors: stimhaus
-Tags: ai receptionist, woocommerce, answering service, ai chatbot, appointment booking
+Tags: ai receptionist, virtual receptionist, answering service, receptionist, woocommerce
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,11 +8,11 @@ Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Chat on your website, WhatsApp and phone calls: one AI receptionist answers everywhere, own WhatsApp number on Pro. Light free: 100 replies/month.
+AI receptionist for small businesses: answers customers on your website, WhatsApp and phone, 24/7, in their language. Light free: 100 replies a month.
 
 == Description ==
 
-**Emma is an AI receptionist and answering service for small businesses: salons, barbers, restaurants, practices, shops and more. Swiss made.** Like a virtual receptionist, she answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
+**Emma is an AI receptionist for small business: an AI virtual receptionist and answering service for salons, barbers, restaurants, practices, shops and more. Swiss made.** Like a virtual receptionist, she answers your customers on your website, on WhatsApp and, on the Full plan, on the phone. Day and night, in your customer's language, with the information you give her.
 
 **Talk to Emma right now, before you install anything:** open [stimhaus.ai](https://stimhaus.ai/en), tap **Answer** on the ringing phone and ask her anything. It is free, from your browser (microphone needed).
 
@@ -75,12 +75,16 @@ No commitment. Details: [stimhaus.ai](https://stimhaus.ai/en#prix). This plugin 
 == Installation ==
 
 1. Install and activate the plugin.
-2. Open **Settings → Emma AI Receptionist** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send (about 2 minutes). Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
+2. Open **Settings → Emma AI Receptionist** and click **Activate Emma on WhatsApp**: WhatsApp opens with a message ready to send. Emma asks a few short questions (business name, city, e-mail, website) and shows you what she will tell your visitors.
 3. Once you have confirmed with Emma, come back to **Settings → Emma AI Receptionist** and click **Check**. Emma appears on your website. You can also paste the code Emma sends you on WhatsApp and click **Save**.
 
 Want Pro or Full right away? You can activate them directly, without starting on Light: [stimhaus.ai](https://stimhaus.ai/en#prix).
 
 == Frequently Asked Questions ==
+
+= Is Emma an AI receptionist for small business? =
+
+Yes. Emma is made for small businesses such as salons, restaurants, practices and shops. She answers your customers on your website and on WhatsApp, day and night, in their language. On the Full plan she also answers your phone.
 
 = What is an AI receptionist? =
 
@@ -104,7 +108,7 @@ On Light, Emma answers from the shared Stimhaus WhatsApp number. On Pro and Full
 
 = Do I need a Stimhaus account? =
 
-Yes. You activate Emma on WhatsApp, in about 2 minutes, from the plugin settings (one click) or from stimhaus.ai. She then sends you your code, which the plugin fetches for you when you click **Check**, or which you can paste yourself.
+Yes. You activate Emma on WhatsApp from the plugin settings (one click) or from stimhaus.ai. She then sends you your code, which the plugin fetches for you when you click **Check**, or which you can paste yourself.
 
 = What is the activation link? =
 
